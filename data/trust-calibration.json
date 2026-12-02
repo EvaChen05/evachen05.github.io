@@ -60,7 +60,7 @@
         {
           "type": "paragraph",
           "id": "concept-and-original-context-p5",
-          "text": "Muir (1987) studied trust calibration as a problem for the design of decision aids. Users might reject a useful aid or rely too much on an unreliable one. She drew on studies of trust between people. She asked how trust changes as people use machines. She described calibration as learning to \"set his trust to a level corresponding to a machine's or function's trustworthiness\" (p. 535). This links trust to the tasks a machine can perform."
+          "text": "Muir (1987) studied trust calibration as a problem for the design of decision aids. Users might reject a useful aid or rely too much on an unreliable one. She drew on studies of trust between people. She asked how trust changes as people use machines. She described calibration as learning to \"set his trust to a level corresponding to a machine's or function's trustworthiness\". This links trust to the tasks a machine can perform."
         },
         {
           "type": "paragraph",
@@ -500,5 +500,5 @@
       "firstParagraphId": "dialectical-trajectory-p15"
     }
   ],
-  "sourceDocumentSha256": "cef6721b91961cb96c35f0aebd5523a1167b3734b75a776a2e50900685d4abcf"
+  "sourceDocumentSha256": "245791e5352ec7ec9358563cd76db89ee2645f34130be05f782124ee2f1f045e"
 }
