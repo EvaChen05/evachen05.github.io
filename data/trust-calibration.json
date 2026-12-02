@@ -1,0 +1,504 @@
+{
+  "title": "Trust Calibration in AI Assisted Decision Making",
+  "author": "Eva Chen",
+  "course": "HCDE 419",
+  "summary": "A concept analysis of trust calibration, from early decision aids to explanations and interaction design.",
+  "problem": "What should count as evidence of successful trust calibration?",
+  "researchScope": "1987 to 2021",
+  "projectDescription": "How researchers study explanations, trust, and the choices people make with AI. A web essay with 12 scholarly sources.",
+  "projectDescriptionZh": "一篇探讨 AI 解释、信任与用户决策关系的英文网页论文，包含 12 篇学术文献与三张配图。",
+  "labels": {
+    "contents": "Contents",
+    "kind": "Research Essay",
+    "skip": "Skip to essay",
+    "back": "Back to portfolio",
+    "author": "Author",
+    "scope": "Research scope",
+    "research": "Reading the literature",
+    "sources": "scholarly sources",
+    "question": "The intellectual problem",
+    "read": "Read the essay",
+    "browse": "Browse the sources",
+    "fullFigure": "View full-size figure",
+    "downloadFigure": "Download PNG",
+    "bibliography": "Annotated Bibliography",
+    "referenceIntro": "Each source includes a short note on its role in the essay. Select a DOI to open the paper.",
+    "backToText": "Back to text",
+    "top": "Back to top"
+  },
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "introduction-p1",
+          "text": "Trust calibration means that a user's trust matches what an automated system can do (Lee & See, 2004, p. 55). Designers face a practical question: when should users accept, reject, or check the system's advice? A system's value depends partly on how people use it."
+        },
+        {
+          "type": "paragraph",
+          "id": "introduction-p2",
+          "text": "The intellectual problem is how to tell whether explanations help users rely on AI in suitable ways. An explanation may help someone understand a prediction. It may also make them feel more confident about a system. These changes do not show whether they can spot errors or make better decisions. What, then, should count as evidence of successful trust calibration?"
+        },
+        {
+          "type": "paragraph",
+          "id": "introduction-p3",
+          "text": "This essay connects early studies of automation with later work on explanations and interaction design. First, it looks at how explanations may help users judge a model. It then reviews studies that question whether understanding or reported trust leads to better decisions. Finally, it looks at designs that ask users to think before following AI advice. The comparison shows how researchers have studied the problem and what remains unclear."
+        },
+        {
+          "type": "paragraph",
+          "id": "introduction-p4",
+          "text": "The essay focuses on selected studies from 1987 to 2021. It begins with Muir's work on trust calibration in decision aids. It ends with work on cognitive forcing functions (Buçinca et al., 2021). These are designs that encourage careful thinking. This range links the early concept to a later design response to overreliance. The focus stays on explanations, how they are tested, and how users make decisions with AI. This lets the essay trace how researchers have changed their approach to the problem."
+        }
+      ]
+    },
+    {
+      "id": "concept-and-original-context",
+      "title": "Concept and Original Context",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "concept-and-original-context-p5",
+          "text": "Muir (1987) studied trust calibration as a problem for the design of decision aids. Users might reject a useful aid or rely too much on an unreliable one. She drew on studies of trust between people. She asked how trust changes as people use machines. She described calibration as learning to \"set his trust to a level corresponding to a machine's or function's trustworthiness\" (p. 535). This links trust to the tasks a machine can perform."
+        },
+        {
+          "type": "paragraph",
+          "id": "concept-and-original-context-p6",
+          "text": "Parasuraman and Riley (1997, p. 233) looked at different ways people use automation. They called relying too much on automation misuse. They called underusing it disuse. They used abuse for cases where designers or managers apply automation in unsuitable ways. Their account includes users, designers, managers, and regulators. In this view, suitable use also depends on how systems are designed and put into use."
+        },
+        {
+          "type": "paragraph",
+          "id": "concept-and-original-context-p7",
+          "text": "Early studies already showed that information and reliance do not have a simple relationship. Dzindolet et al. (2003) ran three studies. Students looked for a camouflaged soldier in images. In Study 3, explaining why the aid could make errors increased trust and reliance. The aid could perform better or worse than the student. Participants were just as likely to rely on either type of aid. The finding raises a question: does more trust lead to suitable reliance? These results come from a laboratory task."
+        },
+        {
+          "type": "paragraph",
+          "id": "concept-and-original-context-p8",
+          "text": "Lee and See (2004) describe trust as an attitude and reliance as a behavior. Trust can shape what users do. Workload, time limits, and other pressures can also affect their choices. Hoff and Bashir (2015) group influences on trust into three layers. Dispositional trust is a person's general tendency to trust. Situational trust depends on the current setting. Learned trust draws on knowledge and experience related to a system. It includes expectations before use and changes in judgment during use. This helps explain why the same information can affect users differently."
+        },
+        {
+          "type": "paragraph",
+          "id": "concept-and-original-context-p9",
+          "text": "In this essay, trust calibration means that trust matches what a system can do. Appropriate reliance means depending on a system in ways that fit the task and its abilities. Overreliance means depending on it when doing so is unsuitable. Keeping these ideas separate helps connect the early concept with later studies of actual decisions (Lee & See, 2004; Parasuraman & Riley, 1997)."
+        }
+      ]
+    },
+    {
+      "id": "dialectical-trajectory",
+      "title": "Dialectical Trajectory",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "thesis-explanations-can-support-trust-calibration",
+          "level": 3,
+          "title": "Thesis: Explanations Can Support Trust Calibration"
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p10",
+          "text": "Ribeiro et al. (2016) proposed using explanations to help users judge predictions and models. LIME explains one prediction at a time. It uses a simple model of the original model's behavior near that prediction. In their wolf and husky study, the model used snow in the background as a clue. The researchers trained it this way on purpose. Before seeing explanations, 12 of 27 participants named snow as a possible clue. Afterward, 25 did. The number who trusted the model fell from 10 to 3."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "id": "figure-1",
+            "number": 1,
+            "title": "An explanation can reveal a misleading cue",
+            "src": "/images/trust-calibration/01_explanations_and_snow.svg",
+            "png": "/images/trust-calibration/01_explanations_and_snow.png",
+            "width": 1400,
+            "height": 1040,
+            "alt": "Two original panels from Ribeiro et al. (2016), Figure 11. The left shows a husky that the model classified as a wolf. The right shows the explanation, with much of the animal masked and snow visible near the bottom. The classifier was deliberately trained on wolves with snow and huskies without snow.",
+            "caption": "Figure 1. A husky classified as a wolf and the explanation of that prediction. Ribeiro et al. deliberately trained a classifier on wolves with snow and huskies without snow. The explanation helped participants identify snow as a misleading cue and question the model.",
+            "credit": "Image panels reproduced from Ribeiro, Singh, and Guestrin (2016), Figure 11. Layout and explanatory text created for this essay.",
+            "sources": [
+              {
+                "label": "Ribeiro et al. (2016), Figure 11 and Section 6.4",
+                "url": "https://arxiv.org/pdf/1602.04938",
+                "doi": "https://doi.org/10.1145/2939672.2939778"
+              }
+            ],
+            "callout": "Figure 1 shows the snow cue in the wolf and husky example."
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p11",
+          "text": "This example shows how an explanation can give users a reason to question a system. The result also has limits. The participants were graduate students with machine learning experience. The researchers had set up the model's failure on purpose (Ribeiro et al., 2016, Section 6.4). The results show that explanations can help in this setting. More research is needed to show how users use this information in their own decisions."
+        },
+        {
+          "type": "heading",
+          "id": "antithesis-understanding-and-reported-trust-do-not-necessarily-mean-better-decisions",
+          "level": 3,
+          "title": "Antithesis: Understanding and Reported Trust Do Not Necessarily Mean Better Decisions"
+        },
+        {
+          "type": "heading",
+          "id": "understanding-and-preference",
+          "level": 4,
+          "title": "Understanding and Preference"
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p12",
+          "text": "Buçinca et al. (2020) questioned common ways of testing explainable AI. They cited Ribeiro et al. (2016) among studies that asked users to report their trust. One task asked people to predict the AI's answer. Another asked them to make a food choice with AI advice. One explanation style used examples. The other used the ingredients recognized by the AI. The preferred style changed with the task. In the decision task, participants trusted and preferred the ingredient explanations more. But they spotted AI errors better with the example explanations."
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p13",
+          "text": "Their criticism is about how explanations are tested. A task may require users to study an explanation. In an actual decision, users may choose how much attention to give it. These tasks can lead to different results. The authors therefore call for tests of actual decisions (Buçinca et al., 2020)."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "id": "figure-2",
+            "number": 2,
+            "title": "Four measures, four different questions",
+            "src": "/images/trust-calibration/02_four_measures.svg",
+            "png": "/images/trust-calibration/02_four_measures.png",
+            "width": 1400,
+            "height": 1070,
+            "alt": "Four separate boxes distinguish understanding, reported trust, reliance, and decision performance. They ask what the user understands, how reliable the user says the AI is, when the user follows AI advice, and how accurate the final decision is. No causal arrows connect the boxes.",
+            "caption": "Figure 2. Understanding, reported trust, reliance, and decision performance answer different questions. This diagram organizes the distinctions discussed in the essay. A result on one measure does not establish a result on another. Their relationships need to be tested in the task being studied.",
+            "credit": "Original interpretive diagram based on Lee and See (2004) and Buçinca et al. (2020). It is not a figure or a four-part taxonomy from either paper.",
+            "sources": [
+              {
+                "label": "Lee and See (2004)",
+                "url": "https://doi.org/10.1518/hfes.46.1.50_30392"
+              },
+              {
+                "label": "Buçinca et al. (2020)",
+                "url": "https://www.eecs.harvard.edu/~kgajos/papers/2020/bucinca20proxy.pdf",
+                "doi": "https://doi.org/10.1145/3377325.3377498"
+              }
+            ],
+            "callout": "Figure 2 separates the four questions used in this essay."
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p14",
+          "text": "Poursabzi-Sangdeh et al. (2021) studied a similar question in a task about apartment prices. They changed how much of the model users could see. They also changed its number of features. With clear models and few features, participants could better predict the model's answers. This did not make them follow its predictions more closely. Clear models also made it harder to correct large model errors. This study tests model transparency, or how much users can see about the model. LIME explains individual predictions. Both raise a question: does understanding a model help people make useful judgments?"
+        },
+        {
+          "type": "heading",
+          "id": "calibration-and-decision-performance",
+          "level": 4,
+          "title": "Calibration and Decision Performance"
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p15",
+          "text": "Zhang et al. (2020) tested confidence scores and local explanations in an income prediction task. The scores helped users change how much they relied on the AI based on its confidence. Yet this did not reliably improve decisions made by people and AI together. Their results suggest that users need knowledge that helps when AI is wrong. Knowing that the AI is uncertain helps only when users can respond well."
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p16",
+          "text": "Bansal et al. (2021) tested explanations in tasks about sorting reviews and solving reasoning problems. They asked whether a person and AI together could do better than either one alone. The teams did achieve this. The study found no significant gain from adding explanations to confidence information. Explanations also made people more likely to follow wrong advice. So the presence of an explanation is not enough to show that it helps."
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p17",
+          "text": "These studies ask a shared question in different settings. Does the evidence show that a design helps people make suitable decisions? Their results do not apply to every explanation. To assess a claim about calibration, we need to know the task, the comparison, and the result being measured."
+        },
+        {
+          "type": "heading",
+          "id": "synthesis-combining-explanations-with-deliberative-interaction-design",
+          "level": 3,
+          "title": "Synthesis: Combining Explanations with Deliberative Interaction Design"
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p18",
+          "text": "Buçinca et al. (2021) tested designs that aimed to make users think more carefully about AI advice. These designs are called cognitive forcing functions. The study used a food task with 199 participants. Depending on the design, users decided first, requested advice, or waited to see it. As a group, these designs reduced overreliance compared with simple explanation interfaces. The benefit was clearest for finding the ingredient with the most carbohydrates, or carbs. Users also made better decisions when AI was wrong. Across all cases, these designs did not significantly improve performance over the simple explanation interfaces. The designs that reduced overreliance most also received the lowest user ratings."
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "id": "figure-3",
+            "number": 3,
+            "title": "When should the user see AI advice?",
+            "src": "/images/trust-calibration/03_interaction_order.svg",
+            "png": "/images/trust-calibration/03_interaction_order.png",
+            "width": 1400,
+            "height": 1030,
+            "alt": "The immediate-advice row shows the task, AI advice, and explanation together, followed by a decision. The decide-first row shows the task, an independent initial decision, AI advice and explanation, and an opportunity to keep or revise the decision.",
+            "caption": "Figure 3. Two interaction patterns in Buçinca et al. (2021). The explanation condition shows the task with AI advice and an explanation. The update condition requires an independent decision first, then allows revision after seeing the same advice and explanation. The diagram compares the order of interaction, not the effectiveness of individual conditions.",
+            "credit": "Original diagram redrawn from Buçinca, Malaya, and Gajos (2021), Section 3.2. The paper calls the decide-first design the update condition.",
+            "sources": [
+              {
+                "label": "Buçinca et al. (2021), Section 3.2",
+                "url": "https://zbucinca.github.io/assets/pdf/publications/bucinca2021trust.pdf",
+                "doi": "https://doi.org/10.1145/3449287"
+              }
+            ],
+            "callout": "Figure 3 compares immediate advice with the decide-first design."
+          }
+        },
+        {
+          "type": "paragraph",
+          "id": "dialectical-trajectory-p19",
+          "text": "This response focuses on when users see advice and what they do before it appears. It offers a way to encourage careful thinking. Its wider benefits still need to be tested."
+        }
+      ]
+    },
+    {
+      "id": "synthesis-and-argument",
+      "title": "Synthesis and Argument",
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "what-should-count-as-success",
+          "level": 3,
+          "title": "What Should Count as Success"
+        },
+        {
+          "type": "paragraph",
+          "id": "synthesis-and-argument-p20",
+          "text": "These studies show why successful trust calibration is hard to assess. Early work linked users' expectations to what a system can do. Later studies asked how researchers could test that link. The central question remains: does the user's trust fit what the system can do? To answer it, researchers must state which ability matters and how they study the user."
+        },
+        {
+          "type": "paragraph",
+          "id": "synthesis-and-argument-p21",
+          "text": "Jacovi et al. (2021) separate trust from trustworthiness. They define warranted trust as trust that comes from a system's actual trustworthiness. This is tied to a specific requirement, which they call a contract. It asks us to be clear about what the user trusts the system to do. Their work adds a way to think about trust alongside the experimental studies. It does not directly respond to every study discussed here."
+        },
+        {
+          "type": "paragraph",
+          "id": "synthesis-and-argument-p22",
+          "text": "Together, the studies raise four questions. What does the user understand? What do they report trusting? When do they accept or reject advice? Does this behavior improve the decision? Each question can show a different success or failure. A good result on one measure does not establish success on the others. We need to examine the links before making a wider claim about a design. This brings the intellectual problem back to the evidence in each study."
+        },
+        {
+          "type": "heading",
+          "id": "what-the-responses-leave-open",
+          "level": 3,
+          "title": "What the Responses Leave Open"
+        },
+        {
+          "type": "paragraph",
+          "id": "synthesis-and-argument-p23",
+          "text": "Dzindolet et al. (2003) show that this problem existed before recent work on explainable AI. In their laboratory task, giving a reason for possible errors increased trust and reliance. It did not ensure suitable use. Later studies examine a similar problem in different tasks and systems. Information may help users judge an aid. Its effects on trust and reliance still need to be tested."
+        },
+        {
+          "type": "paragraph",
+          "id": "synthesis-and-argument-p24",
+          "text": "The comparison suggests that useful support depends on both the information and how people use it. Studying a model differs from making a decision with it. Users may have enough information to spot an error but pay little attention to it. Interaction design may encourage them to think more carefully. Designers still need to consider how much effort this requires."
+        },
+        {
+          "type": "paragraph",
+          "id": "synthesis-and-argument-p25",
+          "text": "Trust calibration therefore has limits as a design goal. It describes how trust should match a system's abilities. It does not tell designers which interface will achieve that match. Team performance raises another question: can users apply their own knowledge where it helps? Zhang et al. (2020) and Bansal et al. (2021) show why this matters when testing AI support."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "conclusion-p26",
+          "text": "Early studies used trust calibration to ask how people should trust decision aids. Later studies raised questions about explanations, how they are tested, and how people use them. Explanations may support judgment. The criticism asks whether this support leads to better decisions. New interaction designs try to help users think more carefully about advice. Questions about overall benefits and user effort remain."
+        },
+        {
+          "type": "paragraph",
+          "id": "conclusion-p27",
+          "text": "The studies point to a shared difficulty. More trust or understanding does not, by itself, show that decisions have improved. Researchers therefore need to study reliance and performance in specific tasks. Trust, understanding, reliance, and decision quality each need their own evidence. The studies also leave open how much effort users can reasonably spend checking advice. Ending in 2021 shows one design response and the questions that remain. Trust calibration remains a question about what specific users can judge and do with specific systems."
+        }
+      ]
+    }
+  ],
+  "contents": [
+    {
+      "id": "introduction",
+      "label": "Introduction",
+      "level": 2
+    },
+    {
+      "id": "concept-and-original-context",
+      "label": "Concept and Original Context",
+      "level": 2
+    },
+    {
+      "id": "dialectical-trajectory",
+      "label": "Dialectical Trajectory",
+      "level": 2
+    },
+    {
+      "id": "thesis-explanations-can-support-trust-calibration",
+      "label": "Thesis: Explanations",
+      "level": 3
+    },
+    {
+      "id": "antithesis-understanding-and-reported-trust-do-not-necessarily-mean-better-decisions",
+      "label": "Antithesis: Testing benefits",
+      "level": 3
+    },
+    {
+      "id": "synthesis-combining-explanations-with-deliberative-interaction-design",
+      "label": "Synthesis: Interaction design",
+      "level": 3
+    },
+    {
+      "id": "synthesis-and-argument",
+      "label": "Synthesis and Argument",
+      "level": 2
+    },
+    {
+      "id": "what-should-count-as-success",
+      "label": "What Should Count as Success",
+      "level": 3
+    },
+    {
+      "id": "what-the-responses-leave-open",
+      "label": "What the Responses Leave Open",
+      "level": 3
+    },
+    {
+      "id": "conclusion",
+      "label": "Conclusion",
+      "level": 2
+    },
+    {
+      "id": "annotated-bibliography",
+      "label": "Annotated Bibliography",
+      "level": 2
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-bansal-2021",
+      "citation": "Bansal, G., Wu, T., Zhou, J., Fok, R., Nushi, B., Kamar, E., Ribeiro, M. T., & Weld, D. S. (2021). Does the whole exceed its parts? The effect of AI explanations on complementary team performance. In Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems.",
+      "doi": "https://doi.org/10.1145/3411764.3445717",
+      "annotation": "This study asks whether explanations help people and AI make better decisions together. It compares explanations with confidence information. It also asks whether the team does better than the person or AI alone.",
+      "patterns": [
+        "Bansal et al. (2021)",
+        "Bansal et al., 2021"
+      ],
+      "firstParagraphId": "dialectical-trajectory-p16"
+    },
+    {
+      "id": "ref-bucinca-2020",
+      "citation": "Buçinca, Z., Lin, P., Gajos, K. Z., & Glassman, E. L. (2020). Proxy tasks and subjective measures can be misleading in evaluating explainable AI systems. In Proceedings of the 25th International Conference on Intelligent User Interfaces (pp. 454-464).",
+      "doi": "https://doi.org/10.1145/3377325.3377498",
+      "annotation": "This paper compares predicting an AI's answer with making a decision using its advice. It supports the main criticism of testing methods in this essay. A preferred explanation may not be the one that best helps users spot AI errors.",
+      "patterns": [
+        "Buçinca et al. (2020)",
+        "Buçinca et al., 2020"
+      ],
+      "firstParagraphId": "dialectical-trajectory-p12"
+    },
+    {
+      "id": "ref-bucinca-2021",
+      "citation": "Buçinca, Z., Malaya, M. B., & Gajos, K. Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. Proceedings of the ACM on Human-Computer Interaction, 5(CSCW1), Article 188.",
+      "doi": "https://doi.org/10.1145/3449287",
+      "annotation": "This paper tests designs that ask users to think more carefully about AI advice. It offers a response to overreliance. It also shows limits in overall performance and user ratings.",
+      "patterns": [
+        "Buçinca et al. (2021)",
+        "Buçinca et al., 2021"
+      ],
+      "firstParagraphId": "introduction-p4"
+    },
+    {
+      "id": "ref-dzindolet-2003",
+      "citation": "Dzindolet, M. T., Peterson, S. A., Pomranky, R. A., Pierce, L. G., & Beck, H. P. (2003). The role of trust in automation reliance. International Journal of Human-Computer Studies, 58(6), 697-718.",
+      "doi": "https://doi.org/10.1016/S1071-5819(03)00038-7",
+      "annotation": "This paper reports three laboratory studies of trust and reliance in a soldier detection task. It shows that explaining possible errors can increase trust without ensuring suitable reliance.",
+      "patterns": [
+        "Dzindolet et al. (2003)",
+        "Dzindolet et al., 2003"
+      ],
+      "firstParagraphId": "concept-and-original-context-p7"
+    },
+    {
+      "id": "ref-hoff-bashir-2015",
+      "citation": "Hoff, K. A., & Bashir, M. (2015). Trust in automation: Integrating empirical evidence on factors that influence trust. Human Factors, 57(3), 407-434.",
+      "doi": "https://doi.org/10.1177/0018720814547570",
+      "annotation": "This review groups factors that affect trust into three layers: dispositional, situational, and learned. Learned trust includes knowledge before use and experience during use. It helps explain differences across users and settings.",
+      "patterns": [
+        "Hoff and Bashir (2015)",
+        "Hoff & Bashir, 2015"
+      ],
+      "firstParagraphId": "concept-and-original-context-p8"
+    },
+    {
+      "id": "ref-jacovi-2021",
+      "citation": "Jacovi, A., Marasović, A., Miller, T., & Goldberg, Y. (2021). Formalizing trust in artificial intelligence: Prerequisites, causes and goals of human trust in AI. In Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (pp. 624-635).",
+      "doi": "https://doi.org/10.1145/3442188.3445923",
+      "annotation": "This paper explains the differences between trust, trustworthiness, and warranted trust. These ideas are linked to a specific requirement. It helps clarify what researchers need to show when they claim that trust is well supported.",
+      "patterns": [
+        "Jacovi et al. (2021)",
+        "Jacovi et al., 2021"
+      ],
+      "firstParagraphId": "synthesis-and-argument-p21"
+    },
+    {
+      "id": "ref-lee-see-2004",
+      "citation": "Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. Human Factors, 46(1), 50-80.",
+      "doi": "https://doi.org/10.1518/hfes.46.1.50_30392",
+      "annotation": "This review defines calibration. It separates trust as an attitude from reliance as a behavior. This distinction helps the essay examine how later studies test explanations.",
+      "patterns": [
+        "Lee and See (2004)",
+        "Lee & See, 2004"
+      ],
+      "firstParagraphId": "introduction-p1"
+    },
+    {
+      "id": "ref-muir-1987",
+      "citation": "Muir, B. M. (1987). Trust between humans and machines, and the design of decision aids. International Journal of Man-Machine Studies, 27(5-6), 527-539.",
+      "doi": "https://doi.org/10.1016/S0020-7373(87)80013-5",
+      "annotation": "This paper uses ideas about trust between people to study trust in machines. It is the starting point for the essay. It links calibration to the tasks a machine can perform.",
+      "patterns": [
+        "Muir (1987)",
+        "Muir, 1987"
+      ],
+      "firstParagraphId": "concept-and-original-context-p5"
+    },
+    {
+      "id": "ref-parasuraman-riley-1997",
+      "citation": "Parasuraman, R., & Riley, V. (1997). Humans and automation: Use, misuse, disuse, abuse. Human Factors, 39(2), 230-253.",
+      "doi": "https://doi.org/10.1518/001872097778543886",
+      "annotation": "This paper explains use, misuse, disuse, and abuse of automation. It includes the roles of users, designers, managers, and regulators. It connects suitable reliance with choices about design and organization.",
+      "patterns": [
+        "Parasuraman and Riley (1997, p. 233)",
+        "Parasuraman and Riley (1997)",
+        "Parasuraman & Riley, 1997"
+      ],
+      "firstParagraphId": "concept-and-original-context-p6"
+    },
+    {
+      "id": "ref-poursabzi-2021",
+      "citation": "Poursabzi-Sangdeh, F., Goldstein, D. G., Hofman, J. M., Vaughan, J. W., & Wallach, H. (2021). Manipulating and measuring model interpretability. In Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems.",
+      "doi": "https://doi.org/10.1145/3411764.3445315",
+      "annotation": "This study tests how model transparency and the number of features affect users. It shows that predicting a model's answer and correcting its errors are different outcomes.",
+      "patterns": [
+        "Poursabzi-Sangdeh et al. (2021)",
+        "Poursabzi-Sangdeh et al., 2021"
+      ],
+      "firstParagraphId": "dialectical-trajectory-p14"
+    },
+    {
+      "id": "ref-ribeiro-2016",
+      "citation": "Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). \"Why should I trust you?\": Explaining the predictions of any classifier. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 1135-1144).",
+      "doi": "https://doi.org/10.1145/2939672.2939778",
+      "annotation": "This paper introduces LIME and tests explanations in several tasks. It gives the essay's main example of an explanation helping users find a reason to question a model.",
+      "patterns": [
+        "Ribeiro et al. (2016)",
+        "Ribeiro et al., 2016"
+      ],
+      "firstParagraphId": "dialectical-trajectory-p10"
+    },
+    {
+      "id": "ref-zhang-2020",
+      "citation": "Zhang, Y., Liao, Q. V., & Bellamy, R. K. E. (2020). Effect of confidence and explanation on accuracy and trust calibration in AI-assisted decision making. In Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency (pp. 295-305).",
+      "doi": "https://doi.org/10.1145/3351095.3372852",
+      "annotation": "This study tests confidence scores and explanations in an income prediction task. It helps separate calibration from team performance. It also shows why users need knowledge that helps when AI is wrong.",
+      "patterns": [
+        "Zhang et al. (2020)",
+        "Zhang et al., 2020"
+      ],
+      "firstParagraphId": "dialectical-trajectory-p15"
+    }
+  ],
+  "sourceDocumentSha256": "cef6721b91961cb96c35f0aebd5523a1167b3734b75a776a2e50900685d4abcf"
+}

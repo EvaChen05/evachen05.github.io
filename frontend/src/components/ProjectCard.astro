@@ -34,8 +34,8 @@ const textZh = localeText.zh.project;
   <div class="relative z-10 flex flex-col md:flex-row gap-12 px-2">
     <div class="md:w-1/4">
       <span class="text-[12px] font-bold uppercase tracking-[0.4em] text-black/40 mb-4 block group-hover:text-black transition-colors">
-        <span class="lang-en">{textEn.caseStudy}</span>
-        <span class="lang-zh">{textZh.caseStudy}</span>
+        <span class="lang-en">{project.kind === 'essay' ? textEn.essay : textEn.caseStudy}</span>
+        <span class="lang-zh">{project.kind === 'essay' ? textZh.essay : textZh.caseStudy}</span>
       </span>
       <div class="flex flex-wrap gap-2">
         {project.tags.map((tag) => (
@@ -60,8 +60,8 @@ const textZh = localeText.zh.project;
 
     <div class="md:w-1/4 flex items-end justify-end">
         <div class="text-[12px] font-bold uppercase tracking-widest border-b-2 border-black pb-1 group-hover:pb-3 transition-all duration-300">
-            <span class="lang-en">{textEn.view} &rarr;</span>
-            <span class="lang-zh">{textZh.view} &rarr;</span>
+            <span class="lang-en">{project.kind === 'essay' ? textEn.readEssay : textEn.view}<span aria-hidden="true">{project.kind !== 'essay' && ' →'}</span></span>
+            <span class="lang-zh">{project.kind === 'essay' ? textZh.readEssay : textZh.view}<span aria-hidden="true">{project.kind !== 'essay' && ' →'}</span></span>
         </div>
     </div>
   </div>

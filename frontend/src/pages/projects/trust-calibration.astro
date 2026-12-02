@@ -1,0 +1,123 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CitationText from '../../components/CitationText.astro';
+import EssayContents from '../../components/EssayContents.astro';
+import { article } from '@data/trust-calibration';
+import '../../styles/trust-calibration.css';
+---
+
+<Layout titleEn={`${article.title} | Eva Chen`} titleZh={`${article.title} | Eva Chen`} description={article.summary}>
+  <article class="trust-essay" id="essay-top" lang="en">
+    <a class="essay-skip" href="#introduction">{article.labels.skip}</a>
+
+    <header class="essay-hero">
+      <a class="essay-back" href="/#case-studies">{article.labels.back}</a>
+      <p class="essay-eyebrow">{article.course} / {article.labels.kind}</p>
+      <h1>{article.title}</h1>
+      <p class="essay-summary">{article.summary}</p>
+      <dl class="essay-meta">
+        <div><dt>{article.labels.author}</dt><dd>{article.author}</dd></div>
+        <div><dt>{article.labels.scope}</dt><dd>{article.researchScope}</dd></div>
+        <div><dt>{article.labels.research}</dt><dd>{article.references.length} {article.labels.sources}</dd></div>
+      </dl>
+      <div class="essay-question">
+        <p class="essay-eyebrow">{article.labels.question}</p>
+        <p>{article.problem}</p>
+      </div>
+      <div class="essay-actions">
+        <a class="essay-primary-link" href="#introduction">{article.labels.read}</a>
+        <a href="#annotated-bibliography">{article.labels.browse}</a>
+      </div>
+    </header>
+
+    <div class="essay-grid">
+      <aside class="essay-sidebar"><EssayContents labelId="essay-contents-desktop" /></aside>
+
+      <div class="essay-main">
+        <details class="essay-mobile-contents">
+          <summary>{article.labels.contents}</summary>
+          <EssayContents labelId="essay-contents-mobile" />
+        </details>
+
+        {article.sections.map((section) => (
+          <section class="essay-section" aria-labelledby={section.id}>
+            <h2 id={section.id} tabindex="-1">{section.title}</h2>
+            {section.blocks.map((block) => (
+              <>
+                {block.type === 'paragraph' && <p id={block.id}><CitationText text={block.text} /></p>}
+                {block.type === 'heading' && block.level === 3 && <h3 id={block.id} tabindex="-1">{block.title}</h3>}
+                {block.type === 'heading' && block.level === 4 && <h4 id={block.id} tabindex="-1">{block.title}</h4>}
+                {block.type === 'figure' && (
+                  <>
+                    <p class="essay-figure-callout"><a href={`#${block.figure.id}`}>{block.figure.callout}</a></p>
+                    <figure class="essay-figure" id={block.figure.id}>
+                      <a class="essay-figure-image" href={block.figure.src} target="_blank" rel="noopener noreferrer" aria-label={`${article.labels.fullFigure}: ${block.figure.title}`}>
+                        <img src={block.figure.src} width={block.figure.width} height={block.figure.height} alt={block.figure.alt} loading="lazy" decoding="async" />
+                      </a>
+                      <figcaption>
+                        <p class="essay-caption">{block.figure.caption}</p>
+                        <p class="essay-credit">{block.figure.credit}</p>
+                        <div class="essay-figure-links">
+                          <a href={block.figure.src} target="_blank" rel="noopener noreferrer">{article.labels.fullFigure}</a>
+                          <a href={block.figure.png} download>{article.labels.downloadFigure}</a>
+                          {block.figure.sources.map((source) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>)}
+                        </div>
+                      </figcaption>
+                    </figure>
+                  </>
+                )}
+              </>
+            ))}
+          </section>
+        ))}
+
+        <section class="essay-section essay-bibliography" aria-labelledby="annotated-bibliography">
+          <h2 id="annotated-bibliography" tabindex="-1">{article.labels.bibliography}</h2>
+          <p class="essay-reference-intro">{article.labels.referenceIntro}</p>
+          <ol class="essay-references">
+            {article.references.map((reference) => (
+              <li id={reference.id} tabindex="-1">
+                <p class="essay-reference-entry">{reference.citation}</p>
+                <a class="essay-doi" href={reference.doi} target="_blank" rel="noopener noreferrer">{reference.doi}</a>
+                <p class="essay-annotation">{reference.annotation}</p>
+                <a class="essay-return" href={`#${reference.firstParagraphId}`}>{article.labels.backToText}</a>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <footer class="essay-end">
+          <a href="#essay-top">{article.labels.top}</a>
+          <a href="/#case-studies">{article.labels.back}</a>
+        </footer>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<script>
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.essay-toc a'));
+  const sections = Array.from(new Set(tocLinks.map((link) => link.hash)))
+    .map((hash) => document.getElementById(hash.slice(1)))
+    .filter((section): section is HTMLElement => section !== null);
+  let framePending = false;
+  function updateContents() {
+    let current = sections[0]?.id;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 160) current = section.id;
+    }
+    for (const link of tocLinks) {
+      if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    framePending = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!framePending) {
+      framePending = true;
+      requestAnimationFrame(updateContents);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateContents);
+  updateContents();
+</script>

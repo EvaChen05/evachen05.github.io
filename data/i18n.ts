@@ -42,7 +42,7 @@ export const localeText = {
         'Presented high-fidelity prototypes and strategic product proposals to senior leadership, securing buy-in for 3 core system features.',
       ],
     },
-    project: { caseStudy: 'Case Study', view: 'View Case Study', back: 'Back to Portfolio', role: 'Role', methods: 'Methods', jumpTo: 'Jump to Section' },
+    project: { caseStudy: 'Case Study', essay: 'Research Essay', readEssay: 'Read Essay', view: 'View Case Study', back: 'Back to Portfolio', role: 'Role', methods: 'Methods', jumpTo: 'Jump to Section' },
   },
   zh: {
     nav: { caseStudies: '案例研究', about: '关于', resume: '简历', maidCafe: 'Maid Cafe' },
@@ -85,7 +85,7 @@ export const localeText = {
         '向高级管理层展示高保真原型与战略产品提案，推动 3 项核心系统功能获得支持。',
       ],
     },
-    project: { caseStudy: '案例研究', view: '查看案例', back: '返回作品集', role: '角色', methods: '方法', jumpTo: '跳转至章节' },
+    project: { caseStudy: '案例研究', essay: '研究文章', readEssay: '阅读全文', view: '查看案例', back: '返回作品集', role: '角色', methods: '方法', jumpTo: '跳转至章节' },
   },
 } as const;
 

@@ -1,5 +1,6 @@
 export interface Project {
   id: string;
+  kind?: "essay";
   title: string;
   description: string;
   thumbnail: string;
@@ -8,6 +9,15 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "trust-calibration",
+    kind: "essay",
+    title: "Trust Calibration",
+    description: "How researchers study explanations, trust, and the choices people make with AI. A web essay with 12 scholarly sources.",
+    thumbnail: "/images/trust-calibration/02_four_measures.svg",
+    tags: ["HCI Research", "Concept Analysis", "Web Essay"],
+    zh: { title: '信任校准', description: "一篇探讨 AI 解释、信任与用户决策关系的英文网页论文，包含 12 篇学术文献与三张配图。", tags: ['人机交互研究', '概念分析', '网页论文'] }
+  },
   {
     id: "the-bridge",
     title: "The Bridge",

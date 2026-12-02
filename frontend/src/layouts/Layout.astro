@@ -6,9 +6,10 @@ interface Props {
 	titleEn?: string;
 	titleZh?: string;
 	title?: string;
+	description?: string;
 }
 
-const { titleEn = Astro.props.title || 'Eva Chen', titleZh = Astro.props.title || 'Eva Chen' } = Astro.props;
+const { titleEn = Astro.props.title || 'Eva Chen', titleZh = Astro.props.title || 'Eva Chen', description = 'HCDE Designer Portfolio' } = Astro.props;
 const navEn = localeText.en.nav;
 const navZh = localeText.zh.nav;
 const footerEn = localeText.en.footer;
@@ -19,7 +20,7 @@ const footerZh = localeText.zh.footer;
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="HCDE Designer Portfolio" />
+		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />

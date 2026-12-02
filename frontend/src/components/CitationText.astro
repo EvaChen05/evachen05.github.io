@@ -1,0 +1,9 @@
+---
+import { citationParts } from '@data/trust-calibration';
+
+interface Props { text: string; }
+const parts = citationParts(Astro.props.text);
+---
+{parts.map((part) => part.referenceId
+  ? <a class="essay-citation" href={`#${part.referenceId}`}>{part.text}</a>
+  : part.text)}

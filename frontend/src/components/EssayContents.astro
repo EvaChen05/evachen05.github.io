@@ -1,0 +1,26 @@
+---
+import { article } from '@data/trust-calibration';
+interface Props { labelId: string; }
+const { labelId } = Astro.props;
+---
+<nav class="essay-toc" aria-labelledby={labelId}>
+  <h2 id={labelId}>{article.labels.contents}</h2>
+  <ol>
+    {article.contents.map((item) => (
+      <li class:list={{ 'essay-toc-child': item.level === 3 }}>
+        <a href={`#${item.id}`}>{item.label}</a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .essay-toc h2 { margin: 0 0 1.25rem; font-size: .875rem; letter-spacing: .13em; text-transform: uppercase; }
+  .essay-toc ol { list-style: none; padding: 0; margin: 0; }
+  .essay-toc li + li { margin-top: .35rem; }
+  .essay-toc a { display: block; border-left: 2px solid transparent; padding: .4rem .75rem; font-size: .9375rem; line-height: 1.4; color: #50505a; text-decoration: none; transition: color 120ms, border-color 120ms; }
+  .essay-toc-child a { padding-left: 1.5rem; font-size: .875rem; }
+  .essay-toc a:hover, .essay-toc a[aria-current="location"] { color: #7135ad; border-left-color: #913bd4; }
+  .essay-toc a[aria-current="location"] { font-weight: 600; }
+  .essay-toc a:focus-visible { outline: 2px solid #7135ad; outline-offset: 3px; }
+</style>

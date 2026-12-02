@@ -6,7 +6,7 @@ import { projects } from '@data/projects';
 import { caseStudyText, localeText } from '@data/i18n';
 
 export function getStaticPaths() {
-  return projects.map((project) => ({
+  return projects.filter((project) => project.kind !== 'essay').map((project) => ({
     params: { id: project.id },
     props: { project },
   }));
