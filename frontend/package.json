@@ -11,8 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "build:maid-cafe": "node ../scripts/build-maid-cafe.mjs",
-    "prebuild": "npm run build:maid-cafe",
-    "predev": "npm run build:maid-cafe"
+    "prebuild": "node ../scripts/prepare-portfolio.mjs",
+    "predev": "node ../scripts/prepare-portfolio.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
