@@ -39,10 +39,6 @@ const dialecticalHeading = (title: string) => /^(Thesis|Antithesis|Synthesis): /
         <div><dt>{article.labels.scope}</dt><dd>{article.researchScope}</dd></div>
         <div><dt>{article.labels.research}</dt><dd>{article.references.length} {article.labels.sources}</dd></div>
       </dl>
-      <div class="essay-question" role="group" aria-label={article.labels.question}>
-        <p class="essay-eyebrow">{article.labels.question}</p>
-        <p>{article.problem}</p>
-      </div>
       <div class="essay-actions">
         <a class="essay-primary-link" href="#introduction">{article.labels.read}</a>
         <a href="#annotated-bibliography">{article.labels.browse}</a>
@@ -59,8 +55,13 @@ const dialecticalHeading = (title: string) => /^(Thesis|Antithesis|Synthesis): /
         </details>
 
         {article.sections.map((section) => (
-          <section class="essay-section" aria-labelledby={section.id}>
-            <h2 id={section.id} tabindex="-1">{section.title}</h2>
+          <section class:list={['essay-section', { 'essay-problem-section': section.id === 'intellectual-problem' }]} aria-labelledby={section.id}>
+            <h2 id={section.id} tabindex="-1" class:list={{ 'essay-problem-label': section.id === 'intellectual-problem' }}>{section.title}</h2>
+            {section.id === 'intellectual-problem' && (
+              <div class="essay-question">
+                <p>{article.problem}</p>
+              </div>
+            )}
             {layoutBlocks(section.blocks).map((block) => (
               <>
                 {block.type === 'paragraph' && <p id={block.id}><CitationText text={block.text} /></p>}

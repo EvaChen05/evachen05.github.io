@@ -18,6 +18,8 @@
 .essay-question { max-width: 64rem; border-top: 1px solid #cdb8e1; border-bottom: 1px solid #cdb8e1; padding: 2rem 0 2.25rem; margin: 3.5rem 0 2rem; }
 .essay-question .essay-eyebrow { color: var(--essay-accent); margin: 0 0 1.25rem; }
 .essay-question > p:last-child { max-width: 29ch; font-size: clamp(2rem,4vw,3.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.essay-section .essay-problem-label { color: var(--essay-accent); font-size: .875rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 1.25rem; }
+.essay-problem-section .essay-question { max-width: none; border: 0; margin: 0; padding: 0; }
 .essay-actions { display: flex; gap: 1rem 1.75rem; flex-wrap: wrap; align-items: center; font-size: 1rem; }
 .essay-actions > a { padding: .75rem 0; text-decoration: underline; }
 .essay-actions > .essay-primary-link { color: white; background: #202024; padding: .85rem 1.25rem; text-decoration: none; }

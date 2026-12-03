@@ -85,6 +85,11 @@
       ]
     },
     {
+      "id": "intellectual-problem",
+      "title": "The Intellectual Problem",
+      "blocks": []
+    },
+    {
       "id": "dialectical-trajectory",
       "title": "Dialectical Trajectory",
       "blocks": [
@@ -317,6 +322,11 @@
     {
       "id": "concept-and-original-context",
       "label": "Concept and Original Context",
+      "level": 2
+    },
+    {
+      "id": "intellectual-problem",
+      "label": "Intellectual Problem",
       "level": 2
     },
     {
