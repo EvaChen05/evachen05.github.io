@@ -500,5 +500,14 @@
       "firstParagraphId": "dialectical-trajectory-p15"
     }
   ],
-  "sourceDocumentSha256": "245791e5352ec7ec9358563cd76db89ee2645f34130be05f782124ee2f1f045e"
+  "sourceDocumentSha256": "245791e5352ec7ec9358563cd76db89ee2645f34130be05f782124ee2f1f045e",
+  "presentation": {
+    "researchComparison": {
+      "label": "Ribeiro et al. (2016): findings and limits",
+      "findingId": "dialectical-trajectory-p10",
+      "limitId": "dialectical-trajectory-p11",
+      "findingLabel": "What the study found",
+      "limitLabel": "What the study leaves open"
+    }
+  }
 }

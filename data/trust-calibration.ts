@@ -48,6 +48,15 @@ export const article = content as {
   sections: EssaySection[];
   contents: { id: string; label: string; level: number }[];
   references: Reference[];
+  presentation: {
+    researchComparison: {
+      label: string;
+      findingId: string;
+      limitId: string;
+      findingLabel: string;
+      limitLabel: string;
+    };
+  };
 };
 
 export function citationParts(text: string): { text: string; referenceId?: string }[] {

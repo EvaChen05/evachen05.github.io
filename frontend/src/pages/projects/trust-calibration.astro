@@ -2,8 +2,27 @@
 import Layout from '../../layouts/Layout.astro';
 import CitationText from '../../components/CitationText.astro';
 import EssayContents from '../../components/EssayContents.astro';
-import { article } from '@data/trust-calibration';
+import { article, type Block } from '@data/trust-calibration';
 import '../../styles/trust-calibration.css';
+
+type Paragraph = Extract<Block, { type: 'paragraph' }>;
+type Comparison = { type: 'comparison'; label: string; columns: { label: string; paragraph: Paragraph }[] };
+
+function layoutBlocks(blocks: Block[]): (Block | Comparison)[] {
+  const comparison = article.presentation.researchComparison;
+  const finding = blocks.find((block): block is Paragraph => block.type === 'paragraph' && block.id === comparison.findingId);
+  const limit = blocks.find((block): block is Paragraph => block.type === 'paragraph' && block.id === comparison.limitId);
+  if (!finding || !limit) return blocks;
+  return blocks.flatMap<Block | Comparison>((block) => {
+    if (block === finding) return [{ type: 'comparison', label: comparison.label, columns: [
+      { label: comparison.findingLabel, paragraph: finding },
+      { label: comparison.limitLabel, paragraph: limit },
+    ] }];
+    return block === limit ? [] : [block];
+  });
+}
+
+const dialecticalHeading = (title: string) => /^(Thesis|Antithesis|Synthesis): /.test(title);
 ---
 
 <Layout titleEn={`${article.title} | Eva Chen`} titleZh={`${article.title} | Eva Chen`} description={article.summary}>
@@ -20,7 +39,7 @@ import '../../styles/trust-calibration.css';
         <div><dt>{article.labels.scope}</dt><dd>{article.researchScope}</dd></div>
         <div><dt>{article.labels.research}</dt><dd>{article.references.length} {article.labels.sources}</dd></div>
       </dl>
-      <div class="essay-question">
+      <div class="essay-question" role="group" aria-label={article.labels.question}>
         <p class="essay-eyebrow">{article.labels.question}</p>
         <p>{article.problem}</p>
       </div>
@@ -42,10 +61,26 @@ import '../../styles/trust-calibration.css';
         {article.sections.map((section) => (
           <section class="essay-section" aria-labelledby={section.id}>
             <h2 id={section.id} tabindex="-1">{section.title}</h2>
-            {section.blocks.map((block) => (
+            {layoutBlocks(section.blocks).map((block) => (
               <>
                 {block.type === 'paragraph' && <p id={block.id}><CitationText text={block.text} /></p>}
-                {block.type === 'heading' && block.level === 3 && <h3 id={block.id} tabindex="-1">{block.title}</h3>}
+                {block.type === 'heading' && block.level === 3 && (
+                  <h3 id={block.id} tabindex="-1" class:list={{ 'essay-dialectical-heading': dialecticalHeading(block.title) }}>
+                    {dialecticalHeading(block.title) ? (
+                      <><span class="essay-dialectical-label">{block.title.slice(0, block.title.indexOf(':') + 1)}</span>{block.title.slice(block.title.indexOf(':') + 1)}</>
+                    ) : block.title}
+                  </h3>
+                )}
+                {block.type === 'comparison' && (
+                  <div class="essay-comparison" role="group" aria-label={block.label}>
+                    {block.columns.map((column) => (
+                      <div class="essay-comparison-column">
+                        <h4>{column.label}</h4>
+                        <p id={column.paragraph.id}><CitationText text={column.paragraph.text} /></p>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {block.type === 'heading' && block.level === 4 && <h4 id={block.id} tabindex="-1">{block.title}</h4>}
                 {block.type === 'figure' && (
                   <>

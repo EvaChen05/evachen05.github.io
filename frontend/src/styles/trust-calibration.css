@@ -15,9 +15,9 @@
 .essay-meta { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; margin: 2.5rem 0; }
 .essay-meta dt { font-size: .875rem; color: #59595f; margin-bottom: .4rem; }
 .essay-meta dd { margin: 0; font-size: 1rem; font-weight: 600; }
-.essay-question { max-width: 54rem; border-left: 3px solid var(--essay-accent); padding: .2rem 0 .2rem 1.5rem; margin: 3rem 0 2rem; }
-.essay-question .essay-eyebrow { color: var(--essay-accent); margin: 0 0 .6rem; }
-.essay-question > p:last-child { font-size: clamp(1.25rem,2.5vw,1.75rem); line-height: 1.45; letter-spacing: -.02em; margin: 0; }
+.essay-question { max-width: 64rem; border-top: 1px solid #cdb8e1; border-bottom: 1px solid #cdb8e1; padding: 2rem 0 2.25rem; margin: 3.5rem 0 2rem; }
+.essay-question .essay-eyebrow { color: var(--essay-accent); margin: 0 0 1.25rem; }
+.essay-question > p:last-child { max-width: 29ch; font-size: clamp(2rem,4vw,3.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
 .essay-actions { display: flex; gap: 1rem 1.75rem; flex-wrap: wrap; align-items: center; font-size: 1rem; }
 .essay-actions > a { padding: .75rem 0; text-decoration: underline; }
 .essay-actions > .essay-primary-link { color: white; background: #202024; padding: .85rem 1.25rem; text-decoration: none; }
@@ -31,6 +31,13 @@
 .essay-section h3 { font-size: clamp(1.35rem,2.4vw,1.7rem); line-height: 1.35; margin: 3rem 0 1.25rem; font-weight: 700; }
 .essay-section h4 { font-size: 1.1875rem; line-height: 1.4; margin: 2.25rem 0 1rem; font-weight: 700; }
 .essay-section > p { font-size: 1.125rem; line-height: 1.85; margin: 0 0 1.5rem; overflow-wrap: break-word; }
+.essay-section .essay-dialectical-heading { margin: 3.5rem 0 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid #ded1eb; font-size: clamp(1.5rem,2.5vw,1.9rem); line-height: 1.35; }
+.essay-dialectical-label { color: var(--essay-accent); }
+.essay-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 2.5rem; row-gap: 2rem; margin: 2rem 0 2.5rem; }
+.essay-comparison-column { min-width: 0; }
+.essay-comparison-column h4 { color: var(--essay-accent); margin: 0 0 1rem; font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+.essay-comparison-column p { margin: 0; font-size: 1.125rem; line-height: 1.85; overflow-wrap: break-word; }
+@media (max-width: 1100px) { .essay-comparison { grid-template-columns: minmax(0,1fr); } }
 .essay-citation { color: var(--essay-accent); text-decoration: underline; text-decoration-color: #b6a2cb; }
 .essay-section > .essay-figure-callout { font-size: 1rem; color: #50505a; margin: 2rem 0 .75rem; }
 .essay-figure-callout a { text-decoration: underline; }
@@ -68,7 +75,9 @@
   .essay-back { margin-bottom: 2.25rem; }
   .essay-hero h1 { font-size: 2.65rem; }
   .essay-meta { gap: 1.25rem 2rem; }
-  .essay-question { padding-left: 1rem; }
+  .essay-question { padding: 1.5rem 0 1.75rem; margin-top: 2.5rem; }
+  .essay-question .essay-eyebrow { font-size: .8125rem; }
+  .essay-comparison-column p { font-size: 1.0625rem; }
   .essay-section > p { font-size: 1.0625rem; line-height: 1.85; }
   .essay-section + .essay-section { margin-top: 3rem; padding-top: 2.25rem; }
   .essay-figure figcaption { padding: 1rem; }
@@ -82,7 +91,10 @@
   .essay-hero h1 { font-size: 28pt; max-width: none; }
   .essay-grid { display: block; padding-top: 2rem; }
   .essay-main { max-width: none; }
-  .essay-section > p { font-size: 11pt; line-height: 1.6; }
+  .essay-section > p, .essay-comparison-column p { font-size: 11pt; line-height: 1.6; }
+  .essay-question > p:last-child { font-size: 20pt; }
+  .essay-comparison { display: block; }
+  .essay-comparison-column + .essay-comparison-column { margin-top: 1.5rem; }
   .essay-section h2, .essay-section h3, .essay-section h4 { break-after: avoid; }
   .essay-figure, .essay-references > li { break-inside: avoid; }
   .essay-figure-links { display: none; }
