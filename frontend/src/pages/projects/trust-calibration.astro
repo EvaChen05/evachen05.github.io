@@ -55,7 +55,7 @@ const dialecticalHeading = (title: string) => /^(Thesis|Antithesis|Synthesis): /
         </details>
 
         {article.sections.map((section) => (
-          <section class:list={['essay-section', { 'essay-problem-section': section.id === 'intellectual-problem' }]} aria-labelledby={section.id}>
+          <section class:list={['essay-section', { 'essay-problem-section': section.id === 'intellectual-problem', 'essay-revision-note': section.id === 'revision-note' }]} aria-labelledby={section.id}>
             <h2 id={section.id} tabindex="-1" class:list={{ 'essay-problem-label': section.id === 'intellectual-problem' }}>{section.title}</h2>
             {section.id === 'intellectual-problem' && (
               <div class="essay-question">
@@ -87,9 +87,12 @@ const dialecticalHeading = (title: string) => /^(Thesis|Antithesis|Synthesis): /
                   <>
                     <p class="essay-figure-callout"><a href={`#${block.figure.id}`}>{block.figure.callout}</a></p>
                     <figure class="essay-figure" id={block.figure.id}>
-                      <a class="essay-figure-image" href={block.figure.src} target="_blank" rel="noopener noreferrer" aria-label={`${article.labels.fullFigure}: ${block.figure.title}`}>
-                        <img src={block.figure.src} width={block.figure.width} height={block.figure.height} alt={block.figure.alt} loading="lazy" decoding="async" />
-                      </a>
+                      <div class="essay-figure-viewport" tabindex="0" role="region" aria-label={`Figure ${block.figure.number}: ${block.figure.title}. Scroll horizontally on small screens.`}>
+                        <a class="essay-figure-image" href={block.figure.src} target="_blank" rel="noopener noreferrer" aria-label={`${article.labels.fullFigure}: ${block.figure.title}`}>
+                          <img src={block.figure.src} width={block.figure.width} height={block.figure.height} alt={block.figure.alt} loading="lazy" decoding="async" />
+                        </a>
+                      </div>
+                      <p class="essay-figure-scroll-hint">Swipe across the figure to read it, or open the full-size image.</p>
                       <figcaption>
                         <p class="essay-caption">{block.figure.caption}</p>
                         <p class="essay-credit">{block.figure.credit}</p>
