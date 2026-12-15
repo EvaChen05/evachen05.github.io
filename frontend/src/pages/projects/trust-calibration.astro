@@ -32,7 +32,7 @@ const dialecticalHeading = (title: string) => /^(Thesis|Antithesis|Synthesis): /
     <header class="essay-hero">
       <a class="essay-back" href="/#case-studies">{article.labels.back}</a>
       <p class="essay-eyebrow">{article.course} / {article.labels.kind}</p>
-      <h1>{article.title}</h1>
+      <h1><span class="essay-title-concept">{article.title.slice(0, 17)}</span>{article.title.slice(17)}</h1>
       <p class="essay-summary">{article.summary}</p>
       <dl class="essay-meta">
         <div><dt>{article.labels.author}</dt><dd>{article.author}</dd></div>
